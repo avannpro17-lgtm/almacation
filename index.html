@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almacation — Discover Your Voice</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8a4ff2;
+            --primary-dark: #6d3bc7;
+            --primary-light: #a66fff;
+            --secondary: #ff6b9d;
+            --accent: #00d4ff;
+            --bg-dark: #0a0a12;
+            --bg-darker: #050508;
+            --surface: #1a1a2e;
+            --surface-light: #252538;
+            --text: #ffffff;
+            --text-muted: #b8b8d1;
+            --text-dim: #8a8aa0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-darker);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(138, 79, 242, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 157, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(138, 79, 242, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 18, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 18, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(138, 79, 242, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: -2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(138, 79, 242, 0.3);
+            font-size: 0.95rem;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(138, 79, 242, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(138, 79, 242, 0.15);
+            border: 1px solid rgba(138, 79, 242, 0.3);
+            border-radius: 50px;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(138, 79, 242, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(138, 79, 242, 0);
+            }
+        }
+
+        .hero-text h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(138, 79, 242, 0.3);
+            font-size: 1.05rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(138, 79, 242, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(138, 79, 242, 0.1), rgba(255, 107, 157, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            height: 300px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 18, 0.8));
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(138, 79, 242, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(138, 79, 242, 0.03), transparent);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 107, 157, 0.1);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 50px;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .problem-card:hover .problem-card-image img {
+            transform: scale(1.15);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .problem-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .problem-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+            border-color: rgba(138, 79, 242, 0.3);
+            box-shadow: 0 20px 50px rgba(138, 79, 242, 0.2);
+        }
+
+        .problem-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(138, 79, 242, 0.3);
+        }
+
+        .problem-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .problem-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Ecosystem Section */
+        .ecosystem-section {
+            padding: 6rem 5%;
+            background: var(--bg-dark);
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .ecosystem-card {
+            background: linear-gradient(135deg, rgba(138, 79, 242, 0.08), rgba(255, 107, 157, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ecosystem-card-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .ecosystem-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .ecosystem-card:hover .ecosystem-card-image img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .ecosystem-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(138, 79, 242, 0.2), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+
+        .ecosystem-card:hover::after {
+            width: 300%;
+            height: 300%;
+        }
+
+        .ecosystem-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(138, 79, 242, 0.3);
+            border-color: rgba(138, 79, 242, 0.5);
+        }
+
+        .ecosystem-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: drop-shadow(0 5px 15px rgba(138, 79, 242, 0.4));
+        }
+
+        .ecosystem-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ecosystem-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Curriculum Section */
+        .curriculum-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.03), transparent);
+        }
+
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .curriculum-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .curriculum-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .curriculum-card:hover::before {
+            opacity: 1;
+        }
+
+        .curriculum-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .curriculum-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .curriculum-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .curriculum-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 6rem 5%;
+            background: var(--bg-dark);
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-stat {
+            background: linear-gradient(135deg, rgba(138, 79, 242, 0.1), rgba(0, 212, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .impact-stat:hover::before {
+            left: 100%;
+        }
+
+        .impact-stat:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(138, 79, 242, 0.3);
+        }
+
+        .impact-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .impact-label {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 6rem 5%;
+            background: var(--bg-dark);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(138, 79, 242, 0.3);
+            box-shadow: 0 20px 50px rgba(138, 79, 242, 0.2);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(138, 79, 242, 0.3);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-info p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(138, 79, 242, 0.03), transparent);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(138, 79, 242, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 18, 0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Feature Image Section */
+        .feature-section {
+            padding: 6rem 5%;
+            background: var(--bg-darker);
+        }
+
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .feature-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .feature-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .feature-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .cta-section {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, rgba(138, 79, 242, 0.1), rgba(255, 107, 157, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 79, 242, 0.1), transparent);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 5%;
+            background: var(--bg-darker);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-details p {
+            color: var(--text-muted);
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, rgba(138, 79, 242, 0.05), rgba(255, 107, 157, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(138, 79, 242, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Fix: constrain header logo to the expected size */
+        .header-content .logo img {
+            width: 80px;
+            /* change this value if you want it smaller/larger */
+            height: 80px;
+            /* keep square to match .logo-icon */
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Floating Particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <img src="Almacation-logo.png" alt="Almacation Logo" loading="lazy">
+            </a>
+
+            <nav>
+                <a href="#problem">The Problem</a>
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#curriculum">Curriculum</a>
+                <a href="#impact">Impact</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                Get Demo
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge">
+                    ✨ NEP 2020 Aligned • School Ready
+                </div>
+                <h2>
+                    Transform Education with
+                    <span class="highlight">21st Century Skills</span>
+                </h2>
+                <p>
+                    Practical, teacher-friendly programs combining experiential workshops,
+                    GlowUp Circles, and gamified learning to build confidence, communication,
+                    and employability for K–12 students.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary"
+                        onclick="document.getElementById('ecosystem').scrollIntoView({behavior: 'smooth'})">
+                        Explore Ecosystem
+                    </button>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                        Book a Demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop"
+                            alt="Students collaborating in classroom" loading="lazy">
+                    </div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Making India Future-Ready</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">250M</div>
+                            <div class="stat-label">Students in India</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1.5M</div>
+                            <div class="stat-label">Schools Nationwide</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">73%</div>
+                            <div class="stat-label">Youth Unemployable</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">90%</div>
+                            <div class="stat-label">Need Soft Skills</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">The Challenge</span>
+                <h2>The Education Gap Crisis</h2>
+                <p>Schools need structured, affordable systems to deliver the skills students actually need</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card fade-in">
+                    <div class="problem-card-image">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&h=400&fit=crop"
+                            alt="Job interview scene" loading="lazy">
+                    </div>
+                    <div class="problem-icon">💼</div>
+                    <h3>80% Unemployable Graduates</h3>
+                    <p>Indian graduates lack essential soft skills making them unemployable despite academic
+                        qualifications (India Skills Report 2024)</p>
+                </div>
+
+                <div class="problem-card fade-in">
+                    <div class="problem-card-image">
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&h=400&fit=crop"
+                            alt="Traditional classroom" loading="lazy">
+                    </div>
+                    <div class="problem-icon">📚</div>
+                    <h3>NEP 2020 Implementation Gap</h3>
+                    <p>NEP calls for experiential, skill-based learning but schools still rely on traditional rote
+                        pedagogy</p>
+                </div>
+
+                <div class="problem-card fade-in">
+                    <div class="problem-card-image">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=400&fit=crop"
+                            alt="Teacher in classroom" loading="lazy">
+                    </div>
+                    <div class="problem-icon">👨‍🏫</div>
+                    <h3>Untrained Teachers</h3>
+                    <p>Only 22% of teachers receive regular professional development. They lack structured materials and
+                        tools</p>
+                </div>
+
+                <div class="problem-card fade-in">
+                    <div class="problem-card-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
+                            alt="Analytics dashboard" loading="lazy">
+                    </div>
+                    <div class="problem-icon">📊</div>
+                    <h3>No Measurable Outcomes</h3>
+                    <p>Existing programs are theoretical, one-off, disconnected from NEP with no tracking or measurable
+                        results</p>
+                </div>
+
+                <div class="problem-card fade-in">
+                    <div class="problem-card-image">
+                        <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=600&h=400&fit=crop"
+                            alt="Parent-teacher meeting" loading="lazy">
+                    </div>
+                    <div class="problem-icon">👥</div>
+                    <h3>Parent Expectations</h3>
+                    <p>83% of parents prefer schools offering structured life skills learning and holistic development
+                    </p>
+                </div>
+
+                <div class="problem-card fade-in">
+                    <div class="problem-card-image">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=400&fit=crop"
+                            alt="Business meeting" loading="lazy">
+                    </div>
+                    <div class="problem-icon">🎯</div>
+                    <h3>Employer Demands</h3>
+                    <p>90% of employers value communication and teamwork more than technical ability (LinkedIn India
+                        Report)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section class="ecosystem-section" id="ecosystem">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Our Solution</span>
+                <h2>The Almacation Ecosystem</h2>
+                <p>Modular system — adopt partially or fully based on your needs</p>
+            </div>
+
+            <div class="ecosystem-grid">
+                <div class="ecosystem-card fade-in">
+                    <div class="ecosystem-card-image">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&h=440&fit=crop"
+                            alt="Teacher training session" loading="lazy">
+                    </div>
+                    <span class="ecosystem-icon">👨‍🏫</span>
+                    <h3>Teacher Training</h3>
+                    <p>Comprehensive onboarding workshops, classroom coaching, and mentor cycles ensuring successful
+                        adoption and implementation fidelity</p>
+                </div>
+
+                <div class="ecosystem-card fade-in">
+                    <div class="ecosystem-card-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=440&fit=crop"
+                            alt="Students in workshop" loading="lazy">
+                    </div>
+                    <span class="ecosystem-icon">🎓</span>
+                    <h3>Student Workshops</h3>
+                    <p>Activity-first experiential sessions focusing on communication, critical thinking, leadership,
+                        and real-world skill practice</p>
+                </div>
+
+                <div class="ecosystem-card fade-in">
+                    <div class="ecosystem-card-image">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=440&fit=crop"
+                            alt="Student presentation" loading="lazy">
+                    </div>
+                    <span class="ecosystem-icon">✨</span>
+                    <h3>GlowUp Circles</h3>
+                    <p>Student-led clubs where learners present, receive peer feedback, and build confidence through
+                        consistent practice over time</p>
+                </div>
+
+                <div class="ecosystem-card fade-in">
+                    <div class="ecosystem-card-image">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=440&fit=crop"
+                            alt="Student workbooks" loading="lazy">
+                    </div>
+                    <span class="ecosystem-icon">📖</span>
+                    <h3>Workbooks & Handbooks</h3>
+                    <p>Teacher handbooks with lesson plans and student workbooks that capture evidence, reflections, and
+                        learning journeys</p>
+                </div>
+
+                <div class="ecosystem-card fade-in">
+                    <div class="ecosystem-card-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=440&fit=crop"
+                            alt="LMS dashboard" loading="lazy">
+                    </div>
+                    <span class="ecosystem-icon">🎮</span>
+                    <h3>Gamified LMS Platform</h3>
+                    <p>Engaging digital platform with badges, leaderboards, progress tracking, and analytics for
+                        students and teachers</p>
+                </div>
+
+                <div class="ecosystem-card fade-in">
+                    <div class="ecosystem-card-image">
+                        <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=600&h=440&q=80"
+                            alt="Certificate ceremony" loading="lazy">
+                    </div>
+
+                    <span class="ecosystem-icon">🏆</span>
+                    <h3>Assessments & Certificates</h3>
+                    <p>Skill rubrics, exportable progress reports, digital certificates, and portfolio evidence to
+                        celebrate student milestones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="curriculum-section" id="curriculum">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">What We Teach</span>
+                <h2>Comprehensive Curriculum</h2>
+                <p>Practical modules designed for real-world readiness</p>
+            </div>
+
+            <div class="curriculum-grid">
+                <div class="curriculum-card fade-in">
+                    <div class="curriculum-number">01</div>
+                    <h3>Workplace Skills</h3>
+                    <p>Resumes, professional communication, interviews, networking, workplace etiquette, time
+                        management, and business presentations</p>
+                </div>
+
+                <div class="curriculum-card fade-in">
+                    <div class="curriculum-number">02</div>
+                    <h3>Mental Skills</h3>
+                    <p>Critical thinking, problem-solving frameworks, systems thinking, analytical reasoning,
+                        creativity, and cognitive flexibility</p>
+                </div>
+
+                <div class="curriculum-card fade-in">
+                    <div class="curriculum-number">03</div>
+                    <h3>Life Skills</h3>
+                    <p>Health, hygiene, first aid, emergency response, self-defense, cybersecurity, civic
+                        responsibility, and practical life management</p>
+                </div>
+
+                <div class="curriculum-card fade-in">
+                    <div class="curriculum-number">04</div>
+                    <h3>Business Skills</h3>
+                    <p>Financial literacy, budgeting, investing, entrepreneurship, business models, marketing, sales,
+                        and leadership fundamentals</p>
+                </div>
+
+                <div class="curriculum-card fade-in">
+                    <div class="curriculum-number">05</div>
+                    <h3>Self-Management</h3>
+                    <p>Self-awareness, emotional intelligence, stress management, discipline, goal setting, habit
+                        systems, and confidence building</p>
+                </div>
+
+                <div class="curriculum-card fade-in">
+                    <div class="curriculum-number">06</div>
+                    <h3>Digital & AI Skills</h3>
+                    <p>AI literacy, coding basics, research skills, productivity tools, content creation, digital
+                        storytelling, and collaboration platforms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section" id="impact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Results That Matter</span>
+                <h2>Measurable Impact</h2>
+                <p>Track progress, demonstrate outcomes, celebrate growth</p>
+            </div>
+
+            <div class="impact-stats">
+                <div class="impact-stat fade-in">
+                    <div class="impact-number">85%</div>
+                    <div class="impact-label">Teacher Satisfaction in Pilots</div>
+                </div>
+
+                <div class="impact-stat fade-in">
+                    <div class="impact-number">70%+</div>
+                    <div class="impact-label">Students Improve Confidence</div>
+                </div>
+
+
+
+                <div class="impact-stat fade-in">
+                    <div class="impact-number">100%</div>
+                    <div class="impact-label">NEP 2020 Aligned Content</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content fade-in">
+            <h2>Ready to Transform Your School?</h2>
+            <p>Join forward-thinking schools building future-ready students with measurable outcomes</p>
+            <div class="cta-buttons">
+                <button class="btn-primary"
+                    onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                    Book a Demo
+                </button>
+                <button class="btn-secondary" onclick="window.location.href='mailto:almaasif.speaker@gmail.com'">
+                    Email Alma
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Get In Touch</span>
+                <h2>Start Your Journey</h2>
+                <p>Let's discuss how Almacation can transform your school</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Contact Information</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">👤</div>
+                        <div class="contact-details">
+                            <h4>Founder</h4>
+                            <p>Alma Asif</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+91 7042501544</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>almaasif.speaker@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" style="width: 100%; margin-top: 2rem;"
+                        onclick="window.location.href='mailto:almaasif.speaker@gmail.com'">
+                        Send Email
+                    </button>
+                </div>
+
+                <div class="contact-form fade-in">
+                    <h3 style="margin-bottom: 2rem;">Send a Message</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" required placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>School / Organization</label>
+                            <input type="text" placeholder="Your school name (optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea required
+                                placeholder="Tell us about your requirements...">Interested in a pilot program and demo for our school.</textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            Send Message
+                        </button>
+
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-dim); text-align: center;">
+                            Demo form - connects to email client
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.1rem; color: var(--text-muted);">
+                <strong>ALMACATION</strong> — Discover Your Voice
+            </p>
+            <p>
+                © <span id="year"></span> Almacation. Transforming education for the 21st century.
+            </p>
+            <p style="margin-top: 1rem;">
+                Founded by Alma Asif • Aligned with NEP 2020
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Set year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const name = form.querySelector('input[type="text"]').value;
+            const email = form.querySelector('input[type="email"]').value;
+            const message = form.querySelector('textarea').value;
+
+            const mailtoLink = `mailto:almaasif.speaker@gmail.com?subject=Almacation Demo Request from ${name}&body=${encodeURIComponent(message)}%0D%0A%0D%0AFrom: ${email}`;
+            window.location.href = mailtoLink;
+
+            alert('Opening your email client... If it doesn\'t open, please email us directly at almaasif.speaker@gmail.com');
+        }
+
+        // Smooth scroll for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
